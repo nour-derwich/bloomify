@@ -18,6 +18,12 @@
   --color-wine-deep: #28101a;
   --color-hairline: rgba(35, 31, 26, 0.18);
   --color-hairline-strong: rgba(35, 31, 26, 0.3);
+  /* Hero atelier palette */
+  --color-atelier: #191713;
+  --color-atelier-2: #242019;
+  --color-parchment: #ede5d6;
+  --color-bronze: #b69a65;
+  --color-taupe: #a69a86;
   --color-line-dark: rgba(201, 162, 39, 0.35);
 
   /* Type */
@@ -41,8 +47,8 @@ html {
 }
 
 body {
-  background: var(--color-cream);
-  color: var(--color-ink);
+  background: var(--color-atelier);
+  color: var(--color-parchment);
   font-family: var(--font-body);
   font-size: 19px;
   line-height: 1.7;
@@ -57,4 +63,24 @@ body {
 :focus-visible {
   outline: 2px solid var(--color-gold);
   outline-offset: 4px;
+}
+
+/* Hero scroll cue: a thin line that draws downward and fades, on a slow loop. */
+@keyframes scroll-cue {
+  0% { transform: scaleY(0); transform-origin: top; opacity: 0; }
+  30% { opacity: 1; }
+  60% { transform: scaleY(1); transform-origin: top; opacity: 1; }
+  61% { transform-origin: bottom; }
+  100% { transform: scaleY(0); transform-origin: bottom; opacity: 0; }
+}
+
+.scroll-cue-line {
+  animation: scroll-cue 2.6s var(--ease-gallery) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .scroll-cue-line {
+    animation: none;
+    opacity: 0.7;
+  }
 }

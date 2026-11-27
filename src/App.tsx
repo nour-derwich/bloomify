@@ -1,13 +1,11 @@
 import { MotionConfig } from "framer-motion";
 import { Nav } from "@/components/Nav";
-import { SalonWallHero } from "@/components/SalonWallHero";
-import { ScallopDivider } from "@/components/ScallopDivider";
+import { Hero } from "@/components/Hero";
 import { About } from "@/components/About";
-import { FloralBand } from "@/components/FloralBand";
 import { WhenWhere } from "@/components/WhenWhere";
 import { Gallery } from "@/components/Gallery";
 import { Commissions } from "@/components/Commissions";
-import { DoilyBadge } from "@/components/DoilyBadge";
+import { Contact } from "@/components/Contact";
 import { InstagramStrip } from "@/components/InstagramStrip";
 import { Footer } from "@/components/Footer";
 
@@ -24,14 +22,12 @@ export default function App() {
       </a>
       <Nav />
       <main id="main-content">
-        <SalonWallHero />
-        <ScallopDivider />
+        <Hero />
         <About />
-        <FloralBand />
         <WhenWhere />
         <Gallery />
         <Commissions />
-        <DoilyBadge />
+        <Contact />
         <InstagramStrip />
       </main>
       <Footer />

@@ -48,3 +48,47 @@ export const frameReveal: Variants = {
 
 /** Default viewport gate for scroll reveals: once, slightly before fully in view. */
 export const viewportOnce = { once: true, amount: 0.2 } as const;
+
+/**
+ * Exhibition reveals. Each kind is a different way of "uncovering" a painting so a row of
+ * works doesn't all arrive the same way. clip-path isn't a transform, so Framer's
+ * reducedMotion setting doesn't stop it — pass `reduced` to get a plain fade instead.
+ */
+export type RevealKind = "rise" | "wipeUp" | "wipeLeft" | "wipeRight" | "settle";
+
+const OPEN = "inset(0% 0% 0% 0%)";
+
+export function revealVariants(kind: RevealKind, reduced = false): Variants {
+  const base = { duration: 1.1, ease: EASE };
+  if (reduced) {
+    return { hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 0.4 } } };
+  }
+  switch (kind) {
+    case "wipeUp":
+      return {
+        hidden: { clipPath: "inset(100% 0% 0% 0%)" },
+        visible: { clipPath: OPEN, transition: base },
+      };
+    case "wipeLeft":
+      return {
+        hidden: { clipPath: "inset(0% 100% 0% 0%)" },
+        visible: { clipPath: OPEN, transition: base },
+      };
+    case "wipeRight":
+      return {
+        hidden: { clipPath: "inset(0% 0% 0% 100%)" },
+        visible: { clipPath: OPEN, transition: base },
+      };
+    case "settle":
+      return {
+        hidden: { opacity: 0, scale: 1.06 },
+        visible: { opacity: 1, scale: 1, transition: { duration: 1.2, ease: EASE } },
+      };
+    case "rise":
+    default:
+      return {
+        hidden: { opacity: 0, y: 40 },
+        visible: { opacity: 1, y: 0, transition: { duration: 1, ease: EASE } },
+      };
+  }
+}

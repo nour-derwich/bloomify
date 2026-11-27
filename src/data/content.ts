@@ -9,10 +9,10 @@ export const navLinks = [
 ];
 
 export const heroContent = {
-  title: "BLOOMIFY",
-  phonetic: "' bluː·mɪ·faɪ '",
-  quote:
-    "Every canvas is a small room you get to step inside — painted by hand, kept just for you.",
+  eyebrow: "Bloomify · Artist Studio",
+  headline: ["Art that blooms", "from emotion."],
+  artist: "Rania Derouich",
+  quote: "A world of color, feeling and stories told through art.",
 };
 
 export const storyContent = {
@@ -76,7 +76,3 @@ export const footerCopyright = [
   "© 2026 Bloomify. All paintings are original works by Rania Derouich.",
   "Made by hand, one canvas at a time.",
 ];
-
-// Required under Vecteezy's free-tier license for the two hero silhouette images
-// (resource ID 1196237). Drop this if the Pro license is purchased instead.
-export const imageAttribution = "Silhouette image via Vecteezy";

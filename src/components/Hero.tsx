@@ -1,172 +1,169 @@
-import { motion } from "framer-motion";
-import { heroGrandFrame, heroSilhouettes, wallFrames } from "@/data/gallery";
+import { useRef, type ReactNode } from "react";
+import {
+  motion,
+  useMotionValue,
+  useReducedMotion,
+  useScroll,
+  useSpring,
+  useTransform,
+} from "framer-motion";
 import { heroContent } from "@/data/content";
-import { EASE, fadeUp, scaleIn, staggerContainer } from "@/lib/motion";
+import { EASE, fadeUp, staggerContainer } from "@/lib/motion";
+import { useCanHover } from "@/lib/useMedia";
+import { Arrow, BTN, Eyebrow, H2, LINK } from "@/components/ui";
+import { SceneImage } from "@/components/SceneImage";
+import { archHall } from "@/data/museum";
 
-const WALL_FRAME_BORDER = "linear-gradient(135deg,#DCC077,#8C6A26 45%,#DCC077) 1";
-const GRAND_FRAME_BORDER = "linear-gradient(135deg,#EAD9A0,#B4893A 30%,#8C6A26 60%,#EAD9A0) 1";
+/** Faint film-grain, as an inline SVG so it costs no extra request. */
+const GRAIN =
+  "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")";
 
-export function SalonWallHero() {
+/** One line of the headline, revealed by sliding up out of a mask — like type being lit. */
+function MaskLine({ children, className = "" }: { children: ReactNode; className?: string }) {
+  return (
+    <span className="-mx-[0.06em] -mb-[0.14em] block overflow-hidden px-[0.06em] pb-[0.14em] whitespace-nowrap">
+      <motion.span
+        variants={{
+          hidden: { y: "108%" },
+          visible: { y: "0%", transition: { duration: 1, ease: [0.22, 0.8, 0.2, 1] } },
+        }}
+        className={`block ${className}`}
+      >
+        {children}
+      </motion.span>
+    </span>
+  );
+}
+
+export function Hero() {
+  const reduced = useReducedMotion() ?? false;
+  const canHover = useCanHover() && !reduced;
+  const ref = useRef<HTMLElement>(null);
+
+  // Pointer → a gentle "camera" drift. Springs smooth it; no React state involved.
+  const mx = useMotionValue(0);
+  const smx = useSpring(mx, { stiffness: 50, damping: 20, mass: 0.8 });
+  const archX = useTransform(smx, [-1, 1], [10, -10]);
+  
+  // Scroll → leaving the room: the wall recedes slower than the paintings, light dims a little.
+  const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end start"] });
+  const d = reduced ? 0 : 1;
+  const wallY = useTransform(scrollYProgress, [0, 1], [0, 90 * d]);
+  const textY = useTransform(scrollYProgress, [0, 1], [0, 28 * d]);
+  const dim = useTransform(scrollYProgress, [0, 1], [0, 0.55]);
+
   return (
     <section
+      ref={ref}
       id="top"
-      className="relative flex min-h-screen flex-col items-center justify-end overflow-hidden bg-[#171310] px-6 pb-20 text-center"
+      onPointerMove={
+        canHover
+          ? (e) => {
+              const r = e.currentTarget.getBoundingClientRect();
+              mx.set(((e.clientX - r.left) / r.width) * 2 - 1);
+            }
+          : undefined
+      }
+      className="relative isolate overflow-hidden bg-atelier text-parchment"
     >
-      {/* Salon wall: 7 gilt-framed thumbnails in a fixed grid, shown at every viewport size so
-          mobile (the bulk of traffic) gets the same photo-wall backdrop as desktop instead of
-          flat black — see FramedWall doc. Tiles fade + settle into place on load, like frames
-          being hung one after another, instead of appearing all at once. */}
+      {/* The entrance hall photograph is the whole hero: darkened only on the left, where the type sits.
+          It settles in slowly (scale 1.12 → 1.04, once), then drifts a few px with the pointer. */}
       <motion.div
-        initial="hidden"
-        animate="visible"
-        variants={staggerContainer(0.06)}
         aria-hidden="true"
-        className="absolute inset-0 grid grid-cols-6 grid-rows-4 gap-3.5 p-3.5"
-        style={{ filter: "saturate(0.75) brightness(0.55)" }}
+        initial={{ opacity: 0, scale: reduced ? 1 : 1.12 }}
+        animate={{ opacity: 1, scale: 1.04 }}
+        transition={{ opacity: { duration: 2, ease: EASE, delay: 0.1 }, scale: { duration: 9, ease: [0.16, 0.6, 0.3, 1] } }}
+        style={{ y: wallY, x: archX }}
+        className="pointer-events-none absolute -inset-[3%] -z-20"
       >
-        {wallFrames.map((frame, i) => (
-          <motion.div
-            key={i}
-            variants={scaleIn}
-            className={`relative overflow-hidden shadow-[0_10px_24px_-12px_rgba(0,0,0,0.6)] ${frame.gridClass}`}
-            style={{ borderWidth: 8, borderStyle: "solid", borderImage: WALL_FRAME_BORDER }}
-          >
-            <picture>
-              <source srcSet={frame.srcWebp} type="image/webp" />
-              <img
-                src={frame.src}
-                alt=""
-                width={frame.width}
-                height={frame.height}
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover"
-              />
-            </picture>
-          </motion.div>
-        ))}
-        {/* Faint wainscot lines + a warm wash over the tiled frames — matches the mockup's .wall::before. */}
-        <div
-          className="pointer-events-none absolute inset-0 z-10"
-          style={{
-            background:
-              "repeating-linear-gradient(90deg, rgba(255,255,255,0.02) 0 2px, transparent 2px 38px), linear-gradient(180deg, rgba(60,50,35,0.35), rgba(30,24,16,0.5))",
-          }}
+        <SceneImage
+          scene={archHall}
+          eager
+          className="h-full w-full object-cover object-[50%_50%] brightness-[0.85]"
         />
       </motion.div>
-
-      {/* Darkens toward the bottom so the hero text stays legible over the wall. */}
+      {/* Readability: dark from the left where the type sits, plus top and bottom vignettes. */}
       <div
         aria-hidden="true"
-        className="absolute inset-0 z-20"
+        className="pointer-events-none absolute inset-0 -z-10"
         style={{
           background:
-            "linear-gradient(180deg, rgba(12,10,8,0.15) 0%, rgba(12,10,8,0.35) 40%, rgba(12,10,8,0.88) 78%, rgba(12,10,8,0.97) 100%)",
+            "linear-gradient(90deg, rgba(20,17,13,0.92) 0%, rgba(20,17,13,0.8) 30%, rgba(20,17,13,0.35) 48%, rgba(20,17,13,0.08) 66%, rgba(20,17,13,0.15) 100%), linear-gradient(180deg, rgba(20,17,13,0.5) 0%, transparent 22%, transparent 68%, rgba(20,17,13,0.92) 100%)",
         }}
       />
 
-      {/* Two visitors flanking the hero, standing at the edges like they're in the gallery too —
-          fading in together after the grand frame settles, like they've just stepped into the room. */}
-      <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: EASE, delay: 0.6 }}
+      {/* Grain */}
+      <div
         aria-hidden="true"
-        className="pointer-events-none absolute bottom-0 left-[2%] z-40 hidden h-[95%] w-[42%] max-w-96 mix-blend-multiply lg:block"
-      >
-        <img
-          src={heroSilhouettes.male.src}
-          alt=""
-          width={heroSilhouettes.male.width}
-          height={heroSilhouettes.male.height}
-          loading="lazy"
-          decoding="async"
-          className="block h-full w-full object-contain object-bottom"
-        />
-      </motion.div>
+        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.07] mix-blend-overlay"
+        style={{ backgroundImage: GRAIN }}
+      />
+
+      {/* Entrance: the room starts dark and the lights come up. Never blocks input. */}
       <motion.div
-        initial={{ opacity: 0, y: 24 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, ease: EASE, delay: 0.6 }}
         aria-hidden="true"
-        className="pointer-events-none absolute right-[2%] bottom-0 z-40 hidden h-[95%] w-[42%] max-w-96 mix-blend-multiply lg:block"
-      >
-        <img
-          src={heroSilhouettes.female.src}
-          alt=""
-          width={heroSilhouettes.female.width}
-          height={heroSilhouettes.female.height}
-          loading="lazy"
-          decoding="async"
-          className="block h-full w-full object-contain object-bottom"
-        />
-      </motion.div>
-
+        initial={{ opacity: 1 }}
+        animate={{ opacity: 0 }}
+        transition={{ duration: 1.5, ease: EASE, delay: 0.15 }}
+        className="pointer-events-none absolute inset-0 z-30 bg-[#0c0a08]"
+      />
+      {/* Lighting change on scroll: the room dims as you walk out of it. */}
       <motion.div
-        initial={{ opacity: 0, y: 16 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5, ease: EASE, delay: 0.1 }}
-        className="relative z-30 mt-auto w-full pt-[20vh] min-[760px]:pt-[26vh]"
-      >
-        <div
-          className="relative mx-auto aspect-[4/5] w-[min(300px,60vw)] overflow-hidden shadow-[0_30px_60px_-20px_rgba(0,0,0,0.7),inset_0_0_0_2px_rgba(0,0,0,0.3)]"
-          style={{ borderWidth: 14, borderStyle: "solid", borderImage: GRAND_FRAME_BORDER }}
-        >
-          <picture>
-            <source srcSet={heroGrandFrame.srcWebp} type="image/webp" />
-            <img
-              src={heroGrandFrame.src}
-              alt={heroGrandFrame.alt}
-              width={heroGrandFrame.width}
-              height={heroGrandFrame.height}
-              loading="eager"
-              decoding="async"
-              fetchPriority="high"
-              className="h-full w-full object-cover"
-            />
-          </picture>
-        </div>
-      </motion.div>
+        aria-hidden="true"
+        style={{ opacity: dim }}
+        className="pointer-events-none absolute inset-0 z-20 bg-[#0c0a08]"
+      />
 
-      <motion.div
-        initial="hidden"
-        animate="visible"
-        variants={staggerContainer(0.15, 0.35)}
-        className="relative z-30 mx-auto mt-9 max-w-160 text-ivory"
-      >
-        <motion.h1
-          variants={fadeUp()}
-          className="font-display text-[clamp(40px,7vw,78px)] font-semibold tracking-[8px] text-ivory indent-2 min-[760px]:tracking-[14px] min-[760px]:indent-3.5"
-        >
-          {heroContent.title}
-        </motion.h1>
+      <div className="mx-auto grid min-h-svh max-w-295 items-center gap-12 px-6 pt-32 pb-28 sm:px-8 lg:pt-28 lg:pb-24">
+        {/* Text */}
+        <motion.div style={{ y: textY }} className="relative z-10 max-w-xl">
+          <motion.div initial="hidden" animate="visible" variants={staggerContainer(0.14, 0.55)}>
+            <Eyebrow>{heroContent.eyebrow}</Eyebrow>
 
-        <motion.p variants={fadeUp()} className="mt-2.5 font-display text-[19px] text-gold-soft italic">
-          {heroContent.phonetic}
-        </motion.p>
+            <motion.h1
+              variants={staggerContainer(0.16)}
+              className={`mt-7 ${H2}`}
+            >
+              <MaskLine>{heroContent.headline[0]}</MaskLine>
+              <MaskLine className="text-bronze italic">{heroContent.headline[1]}</MaskLine>
+            </motion.h1>
 
-        <motion.p
-          variants={fadeUp()}
-          className="mx-auto mt-5.5 max-w-115 font-body text-lg leading-[1.6] text-ivory/72 italic"
-        >
-          “{heroContent.quote}”
-        </motion.p>
+            <motion.p
+              variants={fadeUp()}
+              className="mt-7 max-w-md font-body text-[19px] leading-[1.65] text-parchment/75 sm:text-xl"
+            >
+              {heroContent.quote}
+            </motion.p>
 
-        <motion.div variants={fadeUp()} className="mt-9.5 flex flex-wrap justify-center gap-4">
-          <a
-            href="#gallery"
-            className="bg-gold-soft px-7.5 py-3.75 font-label text-[11.5px] tracking-[2px] text-noir uppercase transition-[background-color,transform] duration-200 hover:-translate-y-0.5 hover:bg-ivory"
-          >
-            View the Gallery
-          </a>
-          <a
-            href="#commissions"
-            className="border border-gold-soft px-7.5 py-3.75 font-label text-[11.5px] tracking-[2px] text-ivory uppercase transition-colors duration-200 hover:bg-gold-soft/12"
-          >
-            Commission a Piece
-          </a>
+            <motion.p variants={fadeUp()} className="mt-5 font-script text-[28px] leading-none text-bronze/90">
+              {heroContent.artist}
+            </motion.p>
+
+            <motion.div variants={fadeUp()} className="mt-10 flex flex-col gap-4 sm:flex-row sm:items-center sm:gap-8">
+              <a href="#gallery" className={BTN}>
+                Enter the gallery
+                <Arrow />
+              </a>
+              <a href="#commissions" className={`${LINK} self-start sm:self-auto`}>
+                Commission a piece
+              </a>
+            </motion.div>
+          </motion.div>
         </motion.div>
-      </motion.div>
+
+      </div>
+
+      {/* Scroll cue */}
+      <a
+        href="#about"
+        aria-label="Scroll to the story"
+        className="absolute bottom-7 left-1/2 flex -translate-x-1/2 flex-col items-center gap-3 font-label text-[10px] tracking-[0.3em] text-taupe uppercase transition-colors hover:text-parchment lg:translate-x-0 lg:[left:max(2rem,calc((100vw-73.75rem)/2+2rem))]"
+      >
+        Scroll
+        <span aria-hidden="true" className="relative block h-10 w-px overflow-hidden bg-taupe/25">
+          <span className="scroll-cue-line absolute inset-0 bg-bronze" />
+        </span>
+      </a>
     </section>
   );
 }

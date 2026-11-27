@@ -1,0 +1,22 @@
+# Bloomify
+
+> Bloomify is the studio and portfolio of painter Rania Derouich: hand-painted floral still lifes, portrait studies, and made-to-order commissions in acrylic and oil on canvas.
+
+The site is a single page. Its sections are reachable by anchor.
+
+## Sections
+
+- [Home](https://bloomify-one.vercel.app/#top): Introduction to the artist and her work.
+- [Story](https://bloomify-one.vercel.app/#about): About Rania Derouich and her practice.
+- [Gallery](https://bloomify-one.vercel.app/#gallery): Selected paintings with title, medium and description.
+- [Commissions](https://bloomify-one.vercel.app/#commissions): How a commission works (enquiry, proposal, delivery).
+- [Contact](https://bloomify-one.vercel.app/#contact): Commission enquiries are sent by Instagram message; replies within 1–2 days.
+
+## Links
+
+- [Instagram](https://instagram.com/bloomify688): New work, works in progress and finished commissions are shared here first.
+
+## Notes
+
+- All paintings are original works by Rania Derouich. Please credit her and link back when referencing the work.
+- Commissions are made to order; pricing is quoted per project.

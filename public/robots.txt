@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://bloomify-one.vercel.app/sitemap.txt
