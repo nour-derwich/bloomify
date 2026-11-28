@@ -5,6 +5,8 @@ import { ENTRANCE_HALL, ENTRANCE_PAINTING, ENTRANCE_VISITOR, type EntranceImage 
 import { roomChrome } from "@/data/rooms";
 import { useCanHover } from "@/lib/useMedia";
 import { IN, PHONE, ROOM_P, Room } from "@/components/museum/Room";
+import { Prop } from "@/components/museum/Prop";
+import { props } from "@/data/props";
 
 /** The slow, soft ease used for things being hung or walking in. */
 const SETTLE = [0.2, 0.7, 0.2, 1] as const;
@@ -91,6 +93,16 @@ export function Entrance({ active, onEnter }: { active: boolean; onEnter: () => 
         intro: true,
       }}
       shade="linear-gradient(90deg,#2a1608d9 0,#2a160899 32%,#2a160822 62%,#2a160833),linear-gradient(#0000 65%,#2a160888)"
+      scenery={
+        // Baby's-breath on the floor under the painting, arriving last.
+        <Prop
+          image={props.vase}
+          active={active}
+          delay={1.7}
+          lowPriority
+          className="right-[5vw] bottom-[9vh] w-[9vw] max-[820px]:right-[3vw] max-[820px]:bottom-[58px] max-[820px]:w-[14vw]"
+        />
+      }
     >
       <div
         key={plays}

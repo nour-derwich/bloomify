@@ -2,6 +2,8 @@ import { contactLinks, doilyBadge, footerCopyright, instagramHandle, instagramUr
 import { galleryHall } from "@/data/museum";
 import { roomChrome } from "@/data/rooms";
 import { IN, LABEL, ROOM_P, Room } from "@/components/museum/Room";
+import { Prop } from "@/components/museum/Prop";
+import { props } from "@/data/props";
 
 /** Room 6, the last room: one clear next step, a message to the artist on Instagram. */
 export function ContactRoom({ active, warm }: { active: boolean; warm: boolean }) {
@@ -21,6 +23,17 @@ export function ContactRoom({ active, warm }: { active: boolean; warm: boolean }
         height: 941,
       }}
       shade="linear-gradient(#12140f99,#12140f33 50%,#12140f99)"
+      scenery={
+        <>
+          <Prop image={props.artStudioStillLife} active={active} className="bottom-[6vh] left-[7vw] w-[17vw] max-[820px]:hidden" />
+          <Prop
+            image={props.compositionStillLife}
+            active={active}
+            delay={0.6}
+            className="right-[3vw] bottom-[7vh] w-[27vw] max-[820px]:right-[3vw] max-[820px]:bottom-[96px] max-[820px]:w-[56vw]"
+          />
+        </>
+      }
     >
       <div className={`${IN} [text-shadow:0_1px_16px_#000c,0_0_3px_#0006]`}>
         <p className={LABEL}>{doilyBadge.eyebrow}</p>

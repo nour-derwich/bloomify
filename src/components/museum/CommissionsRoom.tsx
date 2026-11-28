@@ -2,6 +2,8 @@ import { doilyBadge, instagramHandle, instagramUrl, processSteps } from "@/data/
 import { studioWall } from "@/data/museum";
 import { roomChrome } from "@/data/rooms";
 import { IN, Room } from "@/components/museum/Room";
+import { Prop } from "@/components/museum/Prop";
+import { props } from "@/data/props";
 
 /** Room 5. How a commission works, in three steps, on the light studio wall. */
 export function CommissionsRoom({ active, warm }: { active: boolean; warm: boolean }) {
@@ -20,6 +22,12 @@ export function CommissionsRoom({ active, warm }: { active: boolean; warm: boole
       }}
       shade="linear-gradient(#f2ecdd44,#f2ecddaa)"
       base="#d9a273"
+      scenery={
+        <>
+          <Prop image={props.stool} active={active} className="bottom-[5vh] left-[7vw] w-[12vw] max-[820px]:hidden" />
+          <Prop image={props.deskStillLife} active={active} delay={0.6} className="right-[2vw] bottom-[6vh] w-[26vw] max-[820px]:hidden" />
+        </>
+      }
     >
       <div className={`${IN} text-studio-ink`}>
         <p className="font-label text-[11px] leading-[1.4] font-normal tracking-[0.3em] text-studio-accent uppercase">

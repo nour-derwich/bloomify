@@ -70,6 +70,8 @@ interface RoomProps {
   backdrop?: BackdropProps;
   /** Any CSS `background` laid over the photograph. */
   shade?: string;
+  /** Props standing in the room (see Prop). Drawn above the photograph, below the text. */
+  scenery?: ReactNode;
   /** Background colour under everything (visible when there is no photograph). */
   base?: string;
   /** Remove the padding around the content (the content lays itself out edge to edge). */
@@ -83,7 +85,7 @@ interface RoomProps {
  * tech that read the DOM, while `inert` keeps them out of the tab order and away from the pointer.
  * Rooms crossfade; under prefers-reduced-motion the swap is instant.
  */
-export function Room({ id, labelledBy, active, blocked = false, warm, backdrop, shade, base = "#12140f", flush = false, children }: RoomProps) {
+export function Room({ id, labelledBy, active, blocked = false, warm, backdrop, shade, scenery, base = "#12140f", flush = false, children }: RoomProps) {
   const scroller = useRef<HTMLDivElement>(null);
 
   // Arriving in a room always starts at its top.
@@ -106,6 +108,7 @@ export function Room({ id, labelledBy, active, blocked = false, warm, backdrop, 
         {backdrop && warm && <Backdrop {...backdrop} />}
         {shade && <div className="absolute inset-0" style={{ background: shade }} />}
       </div>
+      {scenery && warm && <div className="pointer-events-none absolute inset-0 overflow-hidden">{scenery}</div>}
       <div
         ref={scroller}
         className={`relative h-full overflow-y-auto overscroll-contain ${

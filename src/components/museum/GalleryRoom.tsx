@@ -5,6 +5,8 @@ import { galleryPieces, type GalleryPiece } from "@/data/gallery";
 import { exhibitionWall } from "@/data/museum";
 import { catalogueThumbs } from "@/data/rooms";
 import { LABEL, Room } from "@/components/museum/Room";
+import { Prop } from "@/components/museum/Prop";
+import { props } from "@/data/props";
 
 const GOLD_FRAME = "linear-gradient(135deg,#e0c46e,#8a6b14 55%,#c9a227)";
 const EASE = [0.2, 0.7, 0.2, 1] as const;
@@ -129,6 +131,12 @@ export function GalleryRoom({ active, warm, index, onIndex, zoom, onZoom }: Gall
         height: exhibitionWall.height,
       }}
       shade="#12140fd0"
+      scenery={
+        <>
+          <Prop image={props.easel} active={active} className="bottom-[9vh] left-[1.5vw] w-[11vw] max-[820px]:hidden" />
+          <Prop image={props.bust} active={active} delay={0.6} className="right-[3vw] bottom-[9vh] w-[11vw] max-[820px]:hidden" />
+        </>
+      }
     >
       <h2 id="gallery-title" className="sr-only">
         Gallery
