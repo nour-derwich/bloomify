@@ -346,7 +346,6 @@ export function GalleryWalk({ active, warm, index, onIndex, zoom, onZoom }: Gall
                 >
                   {near && (
                     <picture>
-                      {bg.srcSm && <source media="(max-width: 820px)" srcSet={bg.srcSm} type="image/webp" />}
                       <img
                         src={bg.src}
                         alt={bg.label}
@@ -390,7 +389,7 @@ export function GalleryWalk({ active, warm, index, onIndex, zoom, onZoom }: Gall
                     <div className="gw-wl">
                       <b>{p.plateNo}</b>
                       <h3>{p.title}</h3>
-                      <em>{p.medium}</em>
+                      {p.medium && <em>{p.medium}</em>}
                     </div>
                   </div>
                 </div>
@@ -465,12 +464,14 @@ export function GalleryWalk({ active, warm, index, onIndex, zoom, onZoom }: Gall
           <p key={`t${index}`} className="gw-fin mt-1 font-body text-[28px] leading-[1.1] text-[#231f1a] max-[820px]:text-2xl">
             {piece.title}
           </p>
-          <p key={`m${index}`} className="gw-fin font-body text-base leading-[normal] text-[#5a4a36] italic">
-            {piece.medium}
-          </p>
-          <ul aria-label="Progress" className="mt-2 flex list-none gap-1.5 p-0">
+          {piece.medium && (
+            <p key={`m${index}`} className="gw-fin font-body text-base leading-[normal] text-[#5a4a36] italic">
+              {piece.medium}
+            </p>
+          )}
+          <ul aria-label="Progress" className="mt-2 flex list-none gap-[3px] p-0">
             {galleryPieces.map((p, i) => (
-              <li key={p.plateNo}>
+              <li key={p.plateNo} className="gw-step" data-current={i === index ? "true" : undefined}>
                 <button
                   type="button"
                   aria-label={`${p.plateNo}, ${p.title}`}

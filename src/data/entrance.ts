@@ -31,8 +31,8 @@ export const ENTRANCE_HALL: EntranceImage = {
 export const ENTRANCE_VISITOR: EntranceImage = {
   src: visitorWebp,
   srcMobile: visitorMobileWebp,
-  width: 545,
-  height: 900,
+  width: 700,
+  height: 1156,
   alt: "A visitor in a black dress stands in the hall, looking at the painting on the wall.",
 };
 

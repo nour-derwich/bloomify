@@ -4,13 +4,10 @@ import tailwindcss from '@tailwindcss/vite'
 import path from 'node:path'
 
 /**
- * Injects <link rel="preload"> for the hero grand-frame painting (LCP element) once its
- * final hashed filename is known, so the browser starts fetching it before
- * React ever mounts — rather than relying only on the <img fetchpriority="high">
- * discovered later during render.
- *
- * The filename filter below must match whatever image `heroGrandFrame` in
- * src/data/gallery.ts points at — if that changes, update this too.
+ * Preloads the entrance hall photograph (the largest thing on the first screen) so the browser starts
+ * fetching it before React mounts. Two hints, split by the same breakpoint the page uses, so each
+ * device only downloads its own file. The filenames below must match the hall images imported in
+ * src/data/entrance.ts (hall.webp and hall-mobile.webp); Vite adds a content hash to each.
  */
 function preloadHeroImage(): Plugin {
   return {
@@ -21,16 +18,15 @@ function preloadHeroImage(): Plugin {
         const bundle = ctx.bundle
         if (!bundle) return html
 
-        const heroAssets = Object.values(bundle).filter(
-          (item): item is Extract<typeof item, { type: 'asset' }> =>
-            item.type === 'asset' && item.fileName.includes('hero-bloom-reverie'),
+        const assets = Object.values(bundle).filter(
+          (item): item is Extract<typeof item, { type: 'asset' }> => item.type === 'asset',
         )
-        const webp = heroAssets.find((a) => a.fileName.endsWith('.webp'))
-        const jpg = heroAssets.find((a) => a.fileName.endsWith('.jpg'))
+        const desktop = assets.find((a) => /^assets\/hall-(?!mobile-)[^/]+\.webp$/.test(a.fileName))
+        const mobile = assets.find((a) => /^assets\/hall-mobile-[^/]+\.webp$/.test(a.fileName))
 
         const links = [
-          webp && `<link rel="preload" as="image" type="image/webp" href="/${webp.fileName}" fetchpriority="high" />`,
-          jpg && `<link rel="preload" as="image" type="image/jpeg" href="/${jpg.fileName}" fetchpriority="high" />`,
+          desktop && `<link rel="preload" as="image" type="image/webp" href="/${desktop.fileName}" media="(min-width: 821px)" fetchpriority="high" />`,
+          mobile && `<link rel="preload" as="image" type="image/webp" href="/${mobile.fileName}" media="(max-width: 820px)" fetchpriority="high" />`,
         ].filter(Boolean)
 
         if (links.length === 0) return html

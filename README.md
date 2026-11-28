@@ -87,3 +87,19 @@ Or connect the repo in the Vercel dashboard (GitHub integration) — `vercel.jso
 points it at `npm run build` and the `dist/` output, so no extra configuration is needed.
 Vercel is recommended here (over Netlify) purely because this project already ships a
 `vercel.json`; either host works fine for a static Vite build if you'd rather use Netlify.
+
+## Adding paintings to the collection
+
+New works live in `src/data/collection.json` and `src/assets/images/collection/`, and appear at the
+end of the Gallery walk automatically (plate numbers continue after No. 07). To add one from a photo:
+
+```bash
+python3 scripts/add_painting.py path/to/photo.jpg \
+  --title "Quiet Tulip" --medium "Acrylic on Canvas" \
+  --alt "Describe what the painting shows." \
+  --corners "TLx,TLy TRx,TRy BRx,BRy BLx,BLy"   # canvas corners in the photo, clockwise from top-left
+```
+
+`--corners` straightens a photo taken at an angle; `--box x0,y0,x1,y1` is a plain crop; with neither
+the whole photo is used. `--medium` is optional (the wall label then shows no medium). Needs Python 3
+with Pillow. Afterwards, edit titles, mediums, alt text or order directly in `collection.json`.

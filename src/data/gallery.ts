@@ -20,6 +20,7 @@ import processPaletteDetailWebp from "@/assets/images/process-palette-detail.web
 import processEyeDetailJpg from "@/assets/images/process-eye-detail.jpg";
 import processEyeDetailWebp from "@/assets/images/process-eye-detail.webp";
 
+import { collectionPieces } from "@/data/collection";
 
 export interface Picture {
   src: string;
@@ -43,7 +44,7 @@ export interface GalleryPiece extends Picture {
   medium: string;
 }
 
-export const galleryPieces: GalleryPiece[] = [
+const originalPieces: GalleryPiece[] = [
   {
     src: galleryWildflowerHourJpg,
     srcWebp: galleryWildflowerHourWebp,
@@ -115,6 +116,9 @@ export const galleryPieces: GalleryPiece[] = [
     medium: "Oil on Canvas",
   },
 ];
+
+/** The original seven works, then the newer collection (data/collection.json), in order. */
+export const galleryPieces: GalleryPiece[] = [...originalPieces, ...collectionPieces(originalPieces.length + 1)];
 
 export interface InstagramPost {
   src: string;

@@ -351,11 +351,20 @@
 }
 
 /* Progress bar steps: a 4px bar with a comfortable hit area. */
+/* One step per painting: the steps share the card's width equally and the current one is wider, so
+   the bar fits 7 works or 30. */
+.gw-step {
+  flex: 1 1 0;
+  min-width: 0;
+  transition: flex-grow 0.3s;
+}
+.gw-step[data-current="true"] {
+  flex-grow: 2.4;
+}
 .gw-dot {
   position: relative;
-  width: 22px;
+  width: 100%;
   height: 16px;
-  transition: width 0.3s;
 }
 .gw-dot::before {
   content: "";
@@ -363,9 +372,6 @@
   inset: 6px 0;
   background: #231f1a33;
   transition: background 0.3s;
-}
-.gw-dot[aria-current="true"] {
-  width: 34px;
 }
 .gw-dot[aria-current="true"]::before {
   background: #7a4f1f;

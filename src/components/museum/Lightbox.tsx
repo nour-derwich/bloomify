@@ -54,7 +54,8 @@ export function Lightbox({ piece, onClose }: { piece: GalleryPiece; onClose: () 
         />
       </picture>
       <p className="font-body text-lg text-ivory italic">
-        {piece.plateNo} — {piece.title}, {piece.medium}
+        {piece.plateNo} — {piece.title}
+        {piece.medium ? `, ${piece.medium}` : ""}
       </p>
     </div>,
     document.body,
