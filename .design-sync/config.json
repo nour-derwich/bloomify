@@ -1,0 +1,45 @@
+{
+  "pkg": "bloomify",
+  "globalName": "Bloomify",
+  "shape": "package",
+  "srcDir": "src",
+  "tsconfig": ".design-sync/tsconfig.json",
+  "cssEntry": ".design-sync/.cache/bloomify.css",
+  "entry": "./src/design-system.ts",
+  "componentSrcMap": {
+    "Eyebrow": "src/components/ui.tsx",
+    "Arrow": "src/components/ui.tsx",
+    "Tilt": "src/components/Tilt.tsx",
+    "ArtImage": "src/components/FramedArt.tsx",
+    "SceneImage": "src/components/SceneImage.tsx",
+    "Footer": "src/components/Footer.tsx",
+    "Nav": "src/components/Nav.tsx",
+    "WhenWhere": "src/components/WhenWhere.tsx"
+  },
+  "buildCmd": "npm run build >/dev/null && mkdir -p .design-sync/.cache && cat .design-sync/fonts.css dist/assets/index-*.css > .design-sync/.cache/bloomify.css",
+  "dtsPropsFor": {
+    "Eyebrow": "children: React.ReactNode; center?: boolean; className?: string",
+    "Arrow": "children?: string",
+    "Tilt": "children: React.ReactNode; max?: number; scale?: number; className?: string; shadow?: string",
+    "ArtImage": "picture: { src: string; srcWebp: string; width: number; height: number; alt: string }; sizes?: string; eager?: boolean; className?: string",
+    "SceneImage": "scene: { src: string; webp: string; webpSm: string; width: number; height: number }; className?: string; style?: React.CSSProperties; eager?: boolean; alt?: string",
+    "Nav": "",
+    "WhenWhere": "",
+    "Footer": ""
+  },
+  "overrides": {
+    "Nav": {
+      "cardMode": "single",
+      "viewport": "1100x150"
+    },
+    "WhenWhere": {
+      "cardMode": "single",
+      "viewport": "1100x520"
+    },
+    "Footer": {
+      "cardMode": "single",
+      "viewport": "1100x560"
+    }
+  },
+  "readmeHeader": ".design-sync/conventions.md"
+}

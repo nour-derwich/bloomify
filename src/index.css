@@ -19,6 +19,8 @@
   --color-hairline: rgba(35, 31, 26, 0.18);
   --color-hairline-strong: rgba(35, 31, 26, 0.3);
   /* Hero atelier palette */
+  --color-studio-ink: #2a1b10;
+  --color-studio-accent: #7a4f1f;
   --color-atelier: #191713;
   --color-atelier-2: #242019;
   --color-parchment: #ede5d6;

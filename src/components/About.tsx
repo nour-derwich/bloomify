@@ -2,9 +2,10 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { Eyebrow, H2 } from "@/components/ui";
 import { BRONZE_FRAME } from "@/components/FramedArt";
+import { Deco } from "@/components/Deco";
 import { SceneImage } from "@/components/SceneImage";
 import { storyDetail, storyPhoto } from "@/data/gallery";
-import { studio } from "@/data/museum";
+import { deco, studio } from "@/data/museum";
 import { storyContent } from "@/data/content";
 import { fadeUp, revealVariants, staggerContainer } from "@/lib/motion";
 
@@ -25,7 +26,7 @@ export function About() {
   const textY = useTransform(scrollYProgress, [0, 1], [16 * k, -16 * k]);
 
   return (
-    <section ref={ref} id="about" className="overflow-hidden bg-atelier-2 pt-6 pb-24 sm:pt-10 sm:pb-32">
+    <section ref={ref} id="about" className="relative overflow-hidden bg-atelier-2 pt-6 pb-72 sm:pt-10 sm:pb-80 lg:pb-96">
       <motion.div
         initial="hidden"
         whileInView="visible"
@@ -121,6 +122,9 @@ export function About() {
           </div>
         </div>
       </motion.div>
+      {/* Props standing on the studio floor, bottom-left: clear of the text and the photos. */}
+      <Deco asset={deco.bust} drift={14} className="bottom-0 left-[3%] w-[26%] max-w-[260px] min-w-[110px] lg:left-[8%] lg:w-[15%]" />
+      <Deco asset={deco.vase} drift={20} className="bottom-0 left-[26%] w-[20%] max-w-[190px] min-w-[84px] lg:left-[22%] lg:w-[11%]" shadow="drop-shadow(0 18px 16px rgba(0,0,0,0.4))" />
     </section>
   );
 }

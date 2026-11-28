@@ -5,7 +5,7 @@ import { Tilt } from "@/components/Tilt";
 import { Viewer } from "@/components/Viewer";
 import { Eyebrow, H2 } from "@/components/ui";
 import { SceneImage } from "@/components/SceneImage";
-import { exhibitionWall, moodyRoom } from "@/data/museum";
+import { galleryHall, moodyRoom } from "@/data/museum";
 import { galleryPieces, type GalleryPiece } from "@/data/gallery";
 import { instagramHandle, instagramUrl } from "@/data/content";
 import { EASE, fadeUp, revealVariants, staggerContainer, viewportOnce, type RevealKind } from "@/lib/motion";
@@ -88,25 +88,29 @@ function Exhibit({
               aria-label={`View ${piece.title} in the viewer`}
               className="block w-full cursor-zoom-in text-left"
             >
-              <span
+              <motion.span
+                variants={{ hidden: { opacity: 0 }, visible: { opacity: 1, transition: { duration: 1.1 } } }}
                 className="block shadow-[0_30px_46px_-22px_rgba(0,0,0,0.8),0_6px_14px_-6px_rgba(0,0,0,0.5)]"
-                style={{ background: BRONZE_FRAME, padding: 6 }}
               >
+                {/* Frame and picture wipe in together, so no empty frame is ever visible. */}
                 <motion.span
                   variants={revealVariants(hang.reveal, reduced)}
-                  className="block bg-atelier shadow-[inset_0_0_0_1px_rgba(0,0,0,0.35)]"
+                  className="block bg-atelier"
+                  style={{ background: BRONZE_FRAME, padding: 6 }}
                 >
-                  <ArtImage picture={piece} sizes={hang.sizes} />
+                  <span className="block bg-atelier shadow-[inset_0_0_0_1px_rgba(0,0,0,0.35)]">
+                    <ArtImage picture={piece} sizes={hang.sizes} />
+                  </span>
                 </motion.span>
-              </span>
+              </motion.span>
             </button>
           </motion.div>
         </Tilt>
 
-        <motion.figcaption variants={fadeUp(0.25, 12)} className="mt-5 flex items-baseline gap-3">
-          <span className="font-label text-[10.5px] tracking-[0.2em] text-bronze uppercase">{piece.plateNo}</span>
-          <span className="font-display text-lg text-parchment italic">{piece.title}</span>
-          <span className="ml-auto font-label text-[10px] tracking-[0.14em] text-taupe uppercase">{piece.medium}</span>
+        <motion.figcaption variants={fadeUp(0.25, 12)} className="mt-4 flex w-fit max-w-full flex-wrap items-baseline gap-x-3 gap-y-1 bg-[#f3ead8]/95 px-3.5 py-2 shadow-[0_6px_14px_-8px_rgba(60,35,10,0.5)]">
+          <span className="font-label text-[10.5px] tracking-[0.2em] whitespace-nowrap text-studio-accent uppercase">{piece.plateNo}</span>
+          <span className="font-display text-lg text-studio-ink italic">{piece.title}</span>
+          <span className="font-label text-[10px] tracking-[0.14em] whitespace-nowrap text-studio-ink/70 uppercase">{piece.medium}</span>
         </motion.figcaption>
       </motion.figure>
     </motion.div>
@@ -116,11 +120,14 @@ function Exhibit({
 /** Full-bleed museum photograph that drifts slightly slower than the page and unveils on entry. */
 function Band({
   scene,
+  image,
   className,
   imgClassName = "",
   children,
 }: {
-  scene: typeof exhibitionWall;
+  scene?: typeof moodyRoom;
+  /** Custom picture (e.g. separate desktop/mobile art) used instead of `scene`. */
+  image?: ReactNode;
   className: string;
   imgClassName?: string;
   children?: ReactNode;
@@ -139,7 +146,7 @@ function Band({
         style={{ y }}
         className="absolute -inset-y-[60px] inset-x-0"
       >
-        <SceneImage scene={scene} className={`h-full w-full object-cover ${imgClassName}`} />
+        {image ?? (scene && <SceneImage scene={scene} className={`h-full w-full object-cover ${imgClassName}`} />)}
       </motion.div>
       {children}
     </div>
@@ -157,7 +164,7 @@ export function Gallery() {
   };
 
   return (
-    <section id="gallery" className="relative overflow-hidden bg-atelier pb-48 text-parchment">
+    <section id="gallery" className="relative overflow-clip bg-atelier pb-48 text-parchment">
       {/* Wall wash + grain-free depth: a soft pool of light from above, as in a lit gallery. */}
       <div
         aria-hidden="true"
@@ -169,13 +176,29 @@ export function Gallery() {
       />
 
       {/* Gallery threshold: the exhibition wall, then the title over its lower half. */}
-      <Band scene={exhibitionWall} className="h-[78svh] min-h-[520px] max-h-[760px]" imgClassName="object-[50%_35%] brightness-[0.78]">
+      <Band
+        className="h-[84svh] min-h-[560px] max-h-[820px]"
+        image={
+          <picture>
+            <source media="(min-width: 768px)" srcSet={galleryHall.desktop.webp} type="image/webp" />
+            <source media="(min-width: 768px)" srcSet={galleryHall.desktop.jpg} type="image/jpeg" />
+            <source srcSet={galleryHall.mobile.webp} type="image/webp" />
+            <img
+              src={galleryHall.mobile.jpg}
+              alt=""
+              loading="lazy"
+              decoding="async"
+              className="h-full w-full object-cover object-[50%_40%]"
+            />
+          </picture>
+        }
+      >
         <div
           aria-hidden="true"
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, #191713 0%, rgba(25,23,19,0.35) 22%, rgba(25,23,19,0.25) 38%, rgba(25,23,19,0.88) 74%, #191713 100%)",
+              "linear-gradient(180deg, #191713 0%, rgba(25,23,19,0.05) 18%, rgba(25,23,19,0.25) 45%, rgba(25,23,19,0.92) 78%, #191713 100%)",
           }}
         />
         <motion.div
@@ -199,60 +222,45 @@ export function Gallery() {
         </motion.div>
       </Band>
 
-      <div className="relative mx-auto max-w-295 px-6 pt-24 sm:px-8">
-        <div className="grid grid-cols-1 gap-x-8 gap-y-20 lg:grid-cols-12 lg:gap-y-24">
-          {galleryPieces.slice(0, 4).map((piece, i) => (
-            <Exhibit key={piece.plateNo} piece={piece} index={i} onOpen={open} hidden={active !== null && origin !== i} />
-          ))}
-        </div>
-      </div>
-
-      {/* Second room: a pause between the two halves of the hang. */}
-      <Band scene={moodyRoom} className="my-28 h-[56svh] min-h-[360px] max-h-[560px]" imgClassName="object-[50%_45%] brightness-[0.7]">
-        <div
-          aria-hidden="true"
-          className="absolute inset-0"
-          style={{
-            background:
-              "linear-gradient(180deg, #191713 0%, rgba(25,23,19,0.25) 25%, rgba(25,23,19,0.25) 75%, #191713 100%), linear-gradient(90deg, rgba(25,23,19,0.55), transparent 50%)",
-          }}
-        />
-        <motion.p
-          initial={{ opacity: 0, y: 14 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={viewportOnce}
-          transition={{ duration: 0.9, ease: EASE }}
-          className="relative mx-auto flex h-full max-w-295 items-end px-6 pb-10 font-label text-[11px] tracking-[0.32em] text-parchment/80 uppercase sm:px-8"
-        >
-          <span className="mr-4 text-bronze">Room II</span>
-        </motion.p>
-      </Band>
-
-      <div className="relative mx-auto max-w-295 px-6 sm:px-8">
-        <div className="grid grid-cols-1 gap-x-8 gap-y-20 lg:grid-cols-12 lg:gap-y-24">
-          {galleryPieces.slice(4).map((piece, j) => {
-            const i = j + 4;
-            return <Exhibit key={piece.plateNo} piece={piece} index={i} onOpen={open} hidden={active !== null && origin !== i} />;
-          })}
+      {/* The exhibition hall stays put behind while the paintings pass across its wall. */}
+      <div className="relative">
+        <div aria-hidden="true" className="pointer-events-none absolute inset-0">
+          <div className="sticky top-0 h-svh w-full overflow-hidden">
+            <picture>
+              <source media="(min-width: 768px)" srcSet={galleryHall.desktop.webp} type="image/webp" />
+              <source media="(min-width: 768px)" srcSet={galleryHall.desktop.jpg} type="image/jpeg" />
+              <source srcSet={galleryHall.mobile.webp} type="image/webp" />
+              <img src={galleryHall.mobile.jpg} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover object-[50%_45%]" />
+            </picture>
+          </div>
+          <div className="absolute inset-x-0 top-0 h-48 bg-gradient-to-b from-atelier to-transparent" />
+          <div className="absolute inset-x-0 bottom-0 h-56 bg-gradient-to-b from-transparent to-atelier" />
         </div>
 
+        <div className="relative mx-auto max-w-295 px-6 pt-24 sm:px-8">
+          <div className="grid grid-cols-1 gap-x-8 gap-y-20 lg:grid-cols-12 lg:gap-y-24">
+            {galleryPieces.map((piece, i) => (
+              <Exhibit key={piece.plateNo} piece={piece} index={i} onOpen={open} hidden={active !== null && origin !== i} />
+            ))}
+          </div>
         <motion.p
           initial="hidden"
           whileInView="visible"
           viewport={viewportOnce}
           variants={fadeUp()}
-          className="mt-28 text-center font-body text-base text-parchment/60 italic"
+          className="mt-28 text-center font-body text-base text-studio-ink/80 italic"
         >
           The full collection is kept on{" "}
           <a
             href={instagramUrl}
             target="_blank"
             rel="noreferrer"
-            className="border-b border-bronze text-bronze not-italic transition-opacity hover:opacity-70"
+            className="border-b border-studio-accent text-studio-accent not-italic transition-opacity hover:opacity-70"
           >
             @{instagramHandle}
           </a>
         </motion.p>
+        </div>
       </div>
 
       {/* Lights up into the next (paper-coloured) section instead of a hard edge. */}

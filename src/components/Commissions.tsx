@@ -2,8 +2,10 @@ import { useRef } from "react";
 import { motion, useReducedMotion, useScroll, useTransform } from "framer-motion";
 import { ArtImage, BRONZE_FRAME } from "@/components/FramedArt";
 import { Arrow, BTN, Eyebrow, H2 } from "@/components/ui";
+import { Deco } from "@/components/Deco";
 import { Tilt } from "@/components/Tilt";
 import { galleryPieces } from "@/data/gallery";
+import { deco } from "@/data/museum";
 import { processSteps } from "@/data/content";
 import { fadeUp, revealVariants, staggerContainer, viewportOnce } from "@/lib/motion";
 
@@ -17,7 +19,7 @@ export function Commissions() {
   const line = useTransform(scrollYProgress, [0, 1], [reduced ? 1 : 0, 1]);
 
   return (
-    <section id="commissions" className="bg-atelier-2 pt-10 pb-28 sm:pb-32">
+    <section id="commissions" className="relative overflow-hidden bg-atelier-2 pt-10 pb-80 sm:pb-96">
       <div className="mx-auto max-w-295 px-8">
         <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-[1.1fr_0.9fr] lg:gap-20">
           <motion.div
@@ -96,6 +98,9 @@ export function Commissions() {
           </motion.div>
         </div>
       </div>
+      {/* A corner of the studio: stool with palette and brushes, easel beside it. */}
+      <Deco asset={deco.stool} drift={16} className="bottom-0 left-[4%] w-[40%] max-w-[230px] sm:left-[8%] lg:left-[14%] lg:w-[16%]" />
+      <Deco asset={deco.easel} drift={12} className="right-[2%] bottom-0 hidden w-[11%] max-w-[165px] sm:block lg:right-[10%]" />
     </section>
   );
 }

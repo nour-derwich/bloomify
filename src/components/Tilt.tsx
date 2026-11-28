@@ -13,11 +13,14 @@ export function Tilt({
   max = 5,
   scale = 1.02,
   className = "",
+  shadow = "shadow-[0_46px_70px_-24px_rgba(0,0,0,0.85)]",
 }: {
   children: ReactNode;
   max?: number;
   scale?: number;
   className?: string;
+  /** Tailwind shadow utility for the deeper hover shadow (tune to the surface it sits on). */
+  shadow?: string;
 }) {
   const canHover = useCanHover();
   const reduced = useReducedMotion();
@@ -34,7 +37,7 @@ export function Tilt({
   const rotateX = useTransform(sy, [0, 1], [max, -max]);
   const s = useTransform(hover, [0, 1], [1, scale]);
   const lift = useTransform(hover, [0, 1], [0, -6]);
-  const shadow = useTransform(hover, [0, 1], [0, 1]);
+  const shadowOpacity = useTransform(hover, [0, 1], [0, 1]);
   const gx = useTransform(sx, (v) => `${v * 100}%`);
   const gy = useTransform(sy, (v) => `${v * 100}%`);
   const sheen = useMotionTemplate`radial-gradient(circle at ${gx} ${gy}, rgba(255,244,220,0.16), transparent 55%)`;
@@ -63,8 +66,8 @@ export function Tilt({
         {/* Deeper contact shadow fades in on hover (opacity only — cheap to animate). */}
         <motion.div
           aria-hidden="true"
-          style={{ opacity: shadow }}
-          className="pointer-events-none absolute inset-0 -z-10 shadow-[0_46px_70px_-24px_rgba(0,0,0,0.85)]"
+          style={{ opacity: shadowOpacity }}
+          className={`pointer-events-none absolute inset-0 -z-10 ${shadow}`}
         />
         {children}
         <motion.div
