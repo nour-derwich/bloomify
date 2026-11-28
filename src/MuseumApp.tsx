@@ -7,7 +7,7 @@ import { useRoom } from "@/lib/useRoom";
 import { useWarmRooms } from "@/lib/useWarmRooms";
 import { Dock } from "@/components/museum/Dock";
 import { Entrance } from "@/components/museum/Entrance";
-import { GalleryRoom } from "@/components/museum/GalleryRoom";
+import { GalleryWalk } from "@/components/museum/GalleryWalk";
 import { StoryRoom } from "@/components/museum/StoryRoom";
 import { StudioRoom } from "@/components/museum/StudioRoom";
 import { CommissionsRoom } from "@/components/museum/CommissionsRoom";
@@ -113,7 +113,7 @@ export default function MuseumApp() {
 
         <main id="main-content" tabIndex={-1} inert={zoomOpen} className="outline-none">
           <Entrance active={at("entrance")} onEnter={() => go(GALLERY)} />
-          <GalleryRoom
+          <GalleryWalk
             active={at("gallery")}
             warm={warm(roomIndex("gallery"))}
             index={piece}
@@ -129,7 +129,9 @@ export default function MuseumApp() {
 
         <p
           aria-hidden="true"
-          className="fixed bottom-[calc(32px+env(safe-area-inset-bottom,0px))] left-[4vw] z-30 font-body text-[15px] leading-[normal] text-[#cdbf9f] italic max-[820px]:hidden"
+          className={`fixed bottom-[calc(32px+env(safe-area-inset-bottom,0px))] left-[4vw] z-30 font-body text-[15px] leading-[normal] text-[#cdbf9f] italic max-[820px]:hidden ${
+            index === GALLERY ? "hidden" : ""
+          }`}
         >
           Room {index + 1} of {ROOMS.length}
         </p>
