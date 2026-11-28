@@ -171,14 +171,14 @@ export function GalleryWalk({ active, warm, index, onIndex, zoom, onZoom }: Gall
     }
   }, [index, go]);
 
-  // Only the room you are in and its neighbours load their pictures (plus any you have already seen).
+  // Only the rooms within two of the one you are in hold their pictures. Rooms further away let go of
+  // them (they come straight back from the browser cache), which keeps decoded-image memory bounded,
+  // an iPhone's limit, however long the walk gets.
   useEffect(() => {
     if (!warm) return;
-    setLoaded((prev) => {
-      const next = new Set(prev);
-      for (const i of [index - 1, index, index + 1]) if (i >= 0 && i < N) next.add(i);
-      return next.size === prev.size ? prev : next;
-    });
+    const next = new Set<number>();
+    for (let i = index - 2; i <= index + 2; i++) if (i >= 0 && i < N) next.add(i);
+    setLoaded(next);
   }, [warm, index]);
 
   // The hint fades after a while even if never used.
@@ -320,7 +320,8 @@ export function GalleryWalk({ active, warm, index, onIndex, zoom, onZoom }: Gall
             // Never let focus scroll the clipped track sideways.
             e.currentTarget.scrollLeft = 0;
           }}
-          className="gw-trk fixed inset-y-0 left-0 z-0 flex w-[700vw]"
+          style={{ width: `${N * 100}vw` }}
+          className="gw-trk fixed inset-y-0 left-0 z-0 flex"
         >
           {galleryPieces.map((p, i) => {
             const room = walkRooms[i];
@@ -456,7 +457,7 @@ export function GalleryWalk({ active, warm, index, onIndex, zoom, onZoom }: Gall
         {/* The wall card: plate, title, medium and a 7-step progress bar. */}
         <div
           aria-live="polite"
-          className="fixed bottom-24 left-[4vw] z-[6] min-w-[230px] bg-[#f5f0e3] px-[22px] pt-4 pb-3.5 text-[#231f1a] shadow-[0_14px_34px_#0007] max-[820px]:right-[4vw] max-[820px]:bottom-[84px] max-[820px]:min-w-0 max-[820px]:px-4 max-[820px]:pt-3 max-[820px]:pb-2.5"
+          className="fixed bottom-[calc(96px+env(safe-area-inset-bottom,0px))] left-[4vw] z-[6] min-w-[230px] bg-[#f5f0e3] px-[22px] pt-4 pb-3.5 text-[#231f1a] shadow-[0_14px_34px_#0007] max-[820px]:right-[4vw] max-[820px]:bottom-[calc(84px+env(safe-area-inset-bottom,0px))] max-[820px]:min-w-0 max-[820px]:px-4 max-[820px]:pt-3 max-[820px]:pb-2.5"
         >
           <p className={`${LABEL} text-[#7a4f1f]`}>
             {piece.plateNo} · {index + 1} / {N}

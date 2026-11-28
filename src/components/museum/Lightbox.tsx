@@ -50,7 +50,7 @@ export function Lightbox({ piece, onClose }: { piece: GalleryPiece; onClose: () 
           height={piece.height}
           draggable={false}
           style={{ aspectRatio: piece.width / piece.height }}
-          className="h-[80vh] max-w-[92vw] object-contain"
+          className="h-[80svh] max-w-[92vw] object-contain"
         />
       </picture>
       <p className="font-body text-lg text-ivory italic">

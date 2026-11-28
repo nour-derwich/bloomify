@@ -22,7 +22,7 @@ export function StoryRoom({ active, warm }: { active: boolean; warm: boolean }) 
         height: moodyRoom.height,
       }}
       shade="linear-gradient(90deg,#12140fd0,#12140f66)"
-      scenery={<Prop image={props.gardenStillLife} active={active} className="right-[1vw] bottom-[8vh] w-[21vw] max-[820px]:hidden" />}
+      scenery={<Prop image={props.gardenStillLife} active={active} className="right-[1vw] bottom-[8svh] w-[21vw] max-[820px]:hidden" />}
     >
       <div className={`${IN} flex-row flex-wrap items-center gap-[6vw] max-[820px]:flex-col max-[820px]:gap-7`}>
         <div className="max-w-[500px] border border-gold/35 bg-noir/85 p-10 backdrop-blur-[6px] max-[820px]:p-[26px]">

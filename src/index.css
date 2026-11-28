@@ -48,7 +48,14 @@ html {
   }
 }
 
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
 body {
+  overscroll-behavior: none;
   background: var(--color-atelier);
   color: var(--color-parchment);
   font-family: var(--font-body);

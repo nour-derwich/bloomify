@@ -25,12 +25,12 @@ export function ContactRoom({ active, warm }: { active: boolean; warm: boolean }
       shade="linear-gradient(#12140f99,#12140f33 50%,#12140f99)"
       scenery={
         <>
-          <Prop image={props.artStudioStillLife} active={active} className="bottom-[6vh] left-[7vw] w-[17vw] max-[820px]:hidden" />
+          <Prop image={props.artStudioStillLife} active={active} className="bottom-[6svh] left-[7vw] w-[17vw] max-[820px]:hidden" />
           <Prop
             image={props.compositionStillLife}
             active={active}
             delay={0.6}
-            className="right-[3vw] bottom-[7vh] w-[27vw] max-[820px]:right-[3vw] max-[820px]:bottom-[96px] max-[820px]:w-[56vw]"
+            className="right-[3vw] bottom-[7svh] w-[27vw] max-[820px]:right-[3vw] max-[820px]:bottom-[96px] max-[820px]:w-[56vw]"
           />
         </>
       }

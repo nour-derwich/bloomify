@@ -24,8 +24,8 @@ export function CommissionsRoom({ active, warm }: { active: boolean; warm: boole
       base="#d9a273"
       scenery={
         <>
-          <Prop image={props.stool} active={active} className="bottom-[5vh] left-[7vw] w-[12vw] max-[820px]:hidden" />
-          <Prop image={props.deskStillLife} active={active} delay={0.6} className="right-[2vw] bottom-[6vh] w-[26vw] max-[820px]:hidden" />
+          <Prop image={props.stool} active={active} className="bottom-[5svh] left-[7vw] w-[12vw] max-[820px]:hidden" />
+          <Prop image={props.deskStillLife} active={active} delay={0.6} className="right-[2vw] bottom-[6svh] w-[26vw] max-[820px]:hidden" />
         </>
       }
     >

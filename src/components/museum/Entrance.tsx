@@ -100,7 +100,7 @@ export function Entrance({ active, onEnter }: { active: boolean; onEnter: () => 
           active={active}
           delay={1.7}
           lowPriority
-          className="right-[5vw] bottom-[9vh] w-[9vw] max-[820px]:right-[3vw] max-[820px]:bottom-[58px] max-[820px]:w-[14vw]"
+          className="right-[5vw] bottom-[9svh] w-[9vw] max-[820px]:right-[3vw] max-[820px]:bottom-[58px] max-[820px]:w-[14vw]"
         />
       }
     >
@@ -114,7 +114,7 @@ export function Entrance({ active, onEnter }: { active: boolean; onEnter: () => 
               }
             : undefined
         }
-        className={`${IN} relative max-[820px]:justify-start max-[820px]:pt-[2vh]`}
+        className={`${IN} relative max-[820px]:justify-start max-[820px]:pt-[2svh]`}
       >
         {/* A slow beam of sunlight drifting across the wall. */}
         {!reduced && (
@@ -178,7 +178,7 @@ export function Entrance({ active, onEnter }: { active: boolean; onEnter: () => 
         {/* The painting on the right wall: parallax wrapper outside, swing-in inside. */}
         <motion.div
           style={{ x: parallax ? paintingX : 0, aspectRatio: `${ENTRANCE_PAINTING.width}/${ENTRANCE_PAINTING.height}` }}
-          className="absolute top-[6vh] right-[4vw] h-[52vh] max-[820px]:top-auto max-[820px]:bottom-[140px] max-[820px]:h-[25vh]"
+          className="absolute top-[6svh] right-[4vw] h-[52svh] max-[820px]:top-auto max-[820px]:bottom-[140px] max-[820px]:h-[25svh]"
         >
           <motion.div
             initial={reduced ? false : { opacity: 0, y: -40, rotate: 1.6 }}
@@ -194,7 +194,7 @@ export function Entrance({ active, onEnter }: { active: boolean; onEnter: () => 
         {/* The visitor walks in and stops on the floor, with a soft shadow under her feet. */}
         <motion.div
           style={{ x: parallax ? visitorX : 0, aspectRatio: `${ENTRANCE_VISITOR.width}/${ENTRANCE_VISITOR.height}` }}
-          className="absolute bottom-[66px] left-[49%] isolate z-[2] h-[min(67vh,660px)] max-[820px]:bottom-[44px] max-[820px]:left-[8%] max-[820px]:h-[41vh]"
+          className="absolute bottom-[66px] left-[49%] isolate z-[2] h-[min(67svh,660px)] max-[820px]:bottom-[44px] max-[820px]:left-[8%] max-[820px]:h-[41svh]"
         >
           <motion.div
             initial={reduced ? false : { opacity: 0, x: -70 }}
